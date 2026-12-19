@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biologie k procvičování</title>
+<meta name="description" content="Rozcestník výukových stránek z biologie pro gymnázium. Žák si vybere ročník (6SA, 7SA) nebo laboratorní práce, téma a lekci a otevře animaci, přiřazovačku, doplňovačku, třídění nebo křížovku. Má vyhledávání a QR kód ke každému tématu. Tři velké barevné plochy s kresbou medúzy, srdce a mikroskopu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101716);--ink:light-dark(#14211f,#eef3f1);--soft:light-dark(#54635f,#a9b8b3);--line:light-dark(#d3dcd9,#33413d);--plocha:light-dark(#f1f5f4,#1a2422);--t:light-dark(#005f5b,#62d0c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-r="7sa"]{--t:light-dark(#a3182f,#ff8b98)}body[data-r=lp]{--t:light-dark(#54288c,#c9a8f5)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+button,input{font:inherit;color:inherit}
+.w{max-width:1120px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-r="6sa">
+
+<style>
+.top{padding-block:22px 16px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,46px)}.top p{margin:0;color:var(--soft);max-width:44ch}
+.roky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rok{position:relative;overflow:hidden;border:0;text-align:left;cursor:pointer;color:#fff;min-height:clamp(210px,34vw,320px);padding:20px max(16px,calc((100vw - 1120px)/2 + 16px));display:flex;flex-direction:column;justify-content:end}
+.rok+.rok{padding-left:24px}.rok:not(:last-child){padding-right:8px}.rok.a{background:#005f5b}.rok.b{background:#a3182f}.rok.l{background:#54288c}
+.rok svg{position:absolute;right:0;top:0;height:74%;width:100%}
+.rok b{position:relative;font:700 clamp(32px,6.5vw,64px)/1 Literata,Georgia,serif}.rok span{position:relative;font-size:clamp(15px,2vw,18px)}
+.rok i{position:absolute;left:0;right:0;bottom:0;height:8px;background:#ffb400;display:none}.rok[aria-pressed=true] i{display:block}
+.rok:focus-visible{outline-offset:-6px}
+@media(max-width:560px){.rok{min-height:250px}.rok svg{width:100%;height:58%}.rok,.rok+.rok{padding:14px 10px 18px}.rok span{font-size:14px;line-height:1.35}}
+</style>
+<header class="w top"><h1>Biologie k procvičování</h1><p>Vyber třídu nebo laboratorní práce. U lekcí začni animací, pak si látku procvič.</p></header>
+<div class="roky">
+<button class="rok a" id="r6" data-go="6sa"><svg viewBox="0 0 360 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<circle cx="230" cy="130" r="150" fill="#0a726c"/><g fill="none" stroke="#f7b7c5" stroke-width="7" stroke-linecap="round"><path d="M150 150c-18 50 22 70 2 140"/><path d="M182 160c-12 46 18 80 0 160"/><path d="M278 160c14 46-18 80 2 160"/><path d="M310 150c18 50-22 70-2 140"/></g>
+<g fill="none" stroke="#ffe0e6" stroke-width="15" stroke-linecap="round"><path d="M214 158c-14 34 14 50 0 92"/><path d="M248 158c14 34-14 50 0 92"/></g>
+<path d="M126 150C126 78 172 36 230 36s104 42 104 114c-17 16-35 16-52 0-17 16-35 16-52 0-17 16-35 16-52 0-17 16-35 16-52 0z" fill="#ff9db0"/><path d="M230 36c58 0 104 42 104 114-17 16-35 16-52 0C288 96 268 56 230 36z" fill="#f0778f"/><path d="M158 112c6-26 22-42 42-50" fill="none" stroke="#ffe0e6" stroke-width="8" stroke-linecap="round"/>
+<g fill="#4da59f"><circle cx="76" cy="70" r="7"/><circle cx="100" cy="36" r="4"/><circle cx="58" cy="120" r="4"/></g></svg>
+<b>6SA</b><span>Houby, protista, živočichové</span><i></i></button>
+<button class="rok b" id="r7" data-go="7sa"><svg viewBox="0 0 360 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<circle cx="220" cy="150" r="160" fill="#b52a41"/>
+<path d="M262 92c0-46 4-66 34-82" fill="none" stroke="#f3a3a8" stroke-width="24" stroke-linecap="round"/><path d="M196 96V20" stroke="#5d8fd6" stroke-width="28" stroke-linecap="round"/><path d="M232 100C228 34 296 30 300 84" fill="none" stroke="#ffc9c2" stroke-width="30" stroke-linecap="round"/>
+<path d="M170 100c-44 12-62 62-40 112 20 46 66 74 106 88 44-26 88-74 92-128 4-50-34-84-78-76-28-14-54-8-80 4z" fill="#e8505f"/><path d="M250 96c44-8 82 26 78 76-4 54-48 102-92 128 30-66 44-130 14-204z" fill="#c93549"/><path d="M152 138c-10 18-10 42 0 62" fill="none" stroke="#ff9aa0" stroke-width="9" stroke-linecap="round"/><path d="M212 126c20 34 18 66 4 96M216 176c18 6 30 20 36 40" fill="none" stroke="#ffc9c2" stroke-width="6" stroke-linecap="round"/></svg>
+<b>7SA</b><span>Biologie člověka</span><i></i></button>
+<button class="rok l" id="rl" data-go="lp"><svg viewBox="0 0 360 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<circle cx="225" cy="150" r="155" fill="#683aa6"/>
+<path d="M262 92c62 22 74 120 8 168" fill="none" stroke="#e9dcfb" stroke-width="26" stroke-linecap="round"/><path d="M284 104c44 34 46 108-4 146" fill="none" stroke="#bfa2e8" stroke-width="9" stroke-linecap="round"/>
+<path d="M134 258h168a14 14 0 0 1 14 14v18H120v-18a14 14 0 0 1 14-14z" fill="#e9dcfb"/><path d="M250 258h52a14 14 0 0 1 14 14v18h-66z" fill="#bfa2e8"/>
+<rect x="138" y="202" width="118" height="15" rx="5" fill="#e9dcfb"/><rect x="156" y="193" width="66" height="8" rx="2" fill="#ffb400"/>
+<g transform="rotate(18 230 110)"><rect x="205" y="54" width="46" height="96" rx="8" fill="#fff"/><path d="M234 54h9a8 8 0 0 1 8 8v80a8 8 0 0 1-8 8h-9z" fill="#d5c2f0"/><rect x="211" y="26" width="34" height="34" rx="5" fill="#2c1250"/><rect x="214" y="150" width="28" height="26" rx="4" fill="#2c1250"/></g>
+<circle cx="276" cy="190" r="15" fill="#2c1250"/></svg>
+<b>LP</b><span>Laboratorní práce</span><i></i></button>
+</div>
+
+<style>
+.lista{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding-block:18px 4px}
+.lista label{flex:1 1 260px}.lista input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px}
+.lista button,.qrb{min-height:48px;border:2px solid var(--t);border-radius:8px;background:none;color:var(--t);font-weight:700;padding:0 16px;cursor:pointer}
+.lista button[aria-pressed=true]{background:var(--t);color:var(--bg)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-block:10px}nav a{color:var(--t);font-weight:700;padding-block:10px}
+.tema{padding-block:26px 8px}.hl{display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:4px solid var(--t);padding-bottom:10px}.hl h2{font-size:clamp(25px,4vw,34px)}.qrb{min-height:44px;flex:none}
+.lekce{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px 24px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.lekce h3{font-size:19px;line-height:1.3;margin:0}.akt{display:flex;flex-wrap:wrap;gap:8px}
+.akt a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--plocha);text-decoration:none;border:2px solid transparent}.akt a:hover{border-color:var(--t)}
+.akt a.an{background:var(--t);color:var(--bg);font-weight:700}
+@media(max-width:640px){.lekce{grid-template-columns:minmax(0,1fr)}}
+.nosne{padding-top:22px}.nh{font-size:clamp(32px,5.5vw,48px);color:var(--t)}.nosne .nh+.tema{padding-top:16px}.pr{color:var(--soft);margin:14px 0 0}
+.nic{padding-block:30px;color:var(--soft)}
+footer{margin-top:40px;background:var(--plocha);padding-block:22px;color:var(--soft);font-size:15px}footer p{margin:0}
+dialog{border:0;border-radius:14px;padding:22px;width:min(92vw,560px);max-height:94vh;background:#fff;color:#14211f;text-align:center}dialog::backdrop{background:rgb(0 0 0/.7)}dialog svg{width:100%;height:auto;display:block}dialog h2{font-size:26px}dialog p{font-size:14px;overflow-wrap:anywhere;margin:0 0 12px}dialog button{min-height:48px;border:0;border-radius:8px;background:#14211f;color:#fff;font-weight:700;padding:0 24px;cursor:pointer}
+</style>
+<main class="w">
+<div class="lista"><label><input id="hledej" type="search" placeholder="Hledat, třeba srdce nebo křížovka" aria-label="Hledat v lekcích" autocomplete="off"></label></div>
+<nav id="nav" aria-label="Témata"></nav>
+<div id="obsah" aria-live="polite"></div>
+</main>
+<footer><div class="w"><p>Gymnázium Joachima Barranda Beroun · Ivan Hynek. Stránka nic nesbírá a nikam se nepřihlašuje.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dn"><h2 id="dn"></h2><div id="qr"></div><p id="da"></p><button id="dz">Zavřít</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+/* OBSAH WEBU – nová lekce = jeden řádek.
+   [název, animace, základ názvu souborů v krizovky, které aktivity má]
+   K = křížovka, P = přiřaď, D = doplň, T = roztřiď. Další odkazy: {nazev: adresa} */
+const WEB='https://ihynek.github.io/', S='simulace/', Z='krizovky/';
+/* ročník: [nosné téma, celky, co teprve přibude] ; celek: [adresa, název, lekce] */
+const DATA={
+'6sa':[
+ ['Houby',[['houby','Houby a lišejníky',[['Houby a lišejníky','','houby','K']]]],''],
+ ['Protista',[['protista','Protista',[
+  ['Protista','', 'protista','KT',{'Skupiny protist':Z+'protista_skupiny.html'}],
+  ['Hry pro celou třídu','','','',{'AZ-kvíz':Z+'protista_azkviz.html','Kdo jsem?':Z+'protista_kdojsem.html','Pexeso':Z+'protista_pexeso.html','Pravda, nebo lež?':Z+'protista_pravdalez.html'}]]]],''],
+ ['Živočichové',[['zivocichove','Úvod, houbovci a žahavci',[
+  ['Úvod do systému živočichů','zivocichove1','zivocichove1','PDTK'],['Houbovci','zivocichove2','zivocichove2','PDTK'],
+  ['Žebernatky a žahavci','zivocichove3','zivocichove3','PDTK'],['Žahavci','zivocichove4','zivocichove4','PDTK'],['Svět žahavců','zivocichove5','zivocichove5','PDTK']]]],
+  'ploštěnci, hlísti, měkkýši, kroužkovci, členovci, ostnokožci a strunatci']],
+'7sa':[
+ ['Evoluce člověka',[],'celé téma'],
+ ['Biologie člověka',[
+  ['tkane','Tkáně',[['Tkáně','','','',{'Křížovka':Z+'krizovka_tkane.html'}]]],
+  ['pohyb','Opěrná a pohybová soustava',[['Kostra','','kostra','TK',{'Popiš kostru':Z+'kostra_popis.html'}],['Svaly','svalovy_stah','svaly','PK',{'Popiš svaly':Z+'svaly_popis.html'}]]],
+  ['obeh','Oběhová a mízní soustava',[
+   ['Krev','krev','krev','PDTK'],['Krevní skupiny a srážení','krev2','krev2','PDTK'],['Bílé krvinky a imunita','krev3','krev3','PDTK'],
+   ['Krevní a mízní oběh','krev4','krev4','PDTK',{'Krevní tlak':S+'krev4_tlak.html'}],['Srdce','krev5','krev5','PDTK'],['Nemoci srdce a cév','krev6','krev6','PDTK']]],
+  ['dychani','Dýchací soustava',[
+   ['Stavba dýchací soustavy','dych1','dych1','PDTK'],['Mechanika dýchání','dych2','dych2','PDTK'],['Onemocnění dýchací soustavy','dych3','dych3','PDTK']]],
+  ['traveni','Trávicí soustava',[
+   ['Ústní dutina a zuby','trav1','trav1','PTK'],['Hltan, jícen a žaludek','trav2','trav2','PDT'],['Tenké střevo','trav3','trav3','DTK'],
+   ['Játra a slinivka','trav4','trav4','PDK'],['Tlusté střevo','trav5','trav5','PDT'],['Výživa a vitamíny','trav6','trav6','PTK']]]],
+  'vylučovací, kožní, nervová a hormonální soustava, smysly a rozmnožování'],
+ ['Genetika',[],'molekulární genetika, Mendelovy zákony, mutace a genetika člověka'],
+ ['Ekologie',[],'celé téma']],
+lp:[
+ ['Buňka a mikroskop',[['lp-bunka','Buňka a mikroskop',[['Osmóza v rostlinné buňce','osmoza','',''],['Průduchy a hustota průduchů','pruduchy','',''],['Senný nálev: život v kapce vody','senny_nalev','',''],['Izolace DNA z banánu','dna','','']]]],''],
+ ['Měření na člověku',[['lp-clovek','Měření na člověku',[['Dechové objemy a spirometrie','spirometrie','',''],['Reakční doba','','','',{'Otevřít':'lp/reakce.html'}],['Nožní klenba a plantogram','klenba','',''],['Mikroreliéf pokožky','mikrorelief','','']]]],'']]
+};
+const TYP={K:['Křížovka',''],P:['Přiřaď','_prirazovani'],D:['Doplň','_doplnovacka'],T:['Roztřiď','_trideni']};
+const JM={'6sa':'6SA','7sa':'7SA',lp:'LP'};
+const $=i=>document.getElementById(i), bez=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const odkazy=([n,an,zk,ak,dalsi])=>[...(an?[[zk?'Animace':'Otevřít',S+an+'.html','an']]:[]),...[...ak].map(k=>[TYP[k][0],Z+zk+TYP[k][1]+'.html','']),...Object.entries(dalsi||{}).map(([a,b])=>[a,b,a==='Otevřít'?'an':''])];
+const lekce=l=>`<div class="lekce"><h3>${l[0]}</h3><div class="akt">${odkazy(l).map(([t,u,c])=>`<a class="${c}" href="${WEB+u}" target="_blank" rel="noopener" aria-label="${t}: ${l[0]}">${t}</a>`).join('')}</div></div>`;
+const tema=([id,n,ls],qr=true)=>`<section class="tema" id="${id}"><div class="hl"><h2>${n}</h2>${qr?`<button class="qrb" data-qr="${id}" data-n="${n}">QR kód</button>`:''}</div>${ls.map(lekce).join('')}</section>`;
+const bezd=s=>bez(s).replace(/[^a-z]+/g,'-');
+const nosne=([n,c,pr])=>`<section class="nosne" id="t-${bezd(n)}">${c.length===1&&c[0][1]===n?'':`<h2 class="nh">${n}</h2>`}${c.map(x=>tema(x)).join('')}${pr?`<p class="pr">Přibude: ${pr}.</p>`:''}</section>`;
+const plne=t=>t[1].length; // prázdné téma se ukáže samo, jakmile dostane první celek
+let r='6sa';
+const kresli=()=>{
+ document.body.dataset.r=r;
+ document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===r&&!$('hledej').value.trim()));
+ const q=bez($('hledej').value.trim());
+ if(q){
+  const v=Object.entries(DATA).flatMap(([k,ts])=>ts.flatMap(x=>x[1]).map(t=>[t[0],JM[k]+': '+t[1],t[2].filter(l=>q.split(/\s+/).every(s=>bez([l[0],t[1],...odkazy(l).map(o=>o[0])].join(' ')).includes(s)))])).filter(t=>t[2].length);
+  $('nav').innerHTML='';$('obsah').innerHTML=v.map(t=>tema(t,false)).join('')||'<p class="nic">Nic takového tu není. Zkus kratší slovo.</p>';return;
+ }
+ $('nav').innerHTML=DATA[r].filter(plne).map(t=>`<a href="#t-${bezd(t[0])}">${t[0]}</a>`).join('');
+ $('obsah').innerHTML=DATA[r].filter(plne).map(nosne).join('');
+};
+const zAdresy=()=>{const h=location.hash.slice(1);if(!h)return;
+ const k=DATA[h]?h:Object.keys(DATA).find(k=>DATA[k].some(t=>'t-'+bezd(t[0])===h||t[1].some(c=>c[0]===h)));if(!k)return;
+ $('hledej').value='';r=k;kresli();$(h)?.scrollIntoView();};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{r=b.dataset.go;$('hledej').value='';kresli()});
+$('hledej').oninput=kresli;
+const DOMA=location.hostname.endsWith('github.io')?location.href.split('#')[0]:WEB+'biologie/';
+$('obsah').onclick=e=>{const b=e.target.closest('[data-qr]');if(!b)return;
+ const u=DOMA+'#'+b.dataset.qr;$('dn').textContent=b.dataset.n;$('da').textContent=u;
+ try{const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true})}catch(x){$('qr').textContent=''}
+ $('dlg').showModal()};
+$('dz').onclick=()=>$('dlg').close();
+addEventListener('hashchange',zAdresy);
+kresli();zAdresy();
+window.__vse=()=>Object.values(DATA).flat().flatMap(x=>x[1]).flatMap(t=>t[2]).flatMap(odkazy).map(o=>o[1]);
+}
+</script>
+</body>
+</html>
